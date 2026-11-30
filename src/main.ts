@@ -4,15 +4,18 @@ import { AppModule } from "./app.module";
 import { TransformInterceptor } from "./transform.interceptor";
 import { DocumentBuilder, SwaggerModule } from "@nestjs/swagger";
 
-let cachedServer: any;
-
 async function createNestApp() {
   const app = await NestFactory.create(AppModule);
 
-  // Global validation pipe with whitelist and transformation
-  app.useGlobalPipes(new ValidationPipe({ transform: true, whitelist: true }));
+  // Global validation pipe
+  app.useGlobalPipes(
+    new ValidationPipe({
+      transform: true,
+      whitelist: true,
+    }),
+  );
 
-  // Basic production security headers
+  // Security headers
   app.use((_req: any, res: any, next: () => void) => {
     res.setHeader("X-Content-Type-Options", "nosniff");
     res.setHeader("X-Frame-Options", "SAMEORIGIN");
@@ -20,12 +23,13 @@ async function createNestApp() {
     next();
   });
 
-  // Production CORS origin handling
+  // CORS configuration
   const configuredOrigins = process.env.CORS_ORIGIN
     ? process.env.CORS_ORIGIN.split(",")
         .map((origin) => origin.trim())
         .filter(Boolean)
     : [];
+
   const trustedOrigins = Array.from(
     new Set([
       ...configuredOrigins,
@@ -53,7 +57,7 @@ async function createNestApp() {
     ],
   });
 
-  // Swagger setup with CDN assets so UI loads properly in Vercel serverless
+  // Swagger configuration
   const swaggerConfig = new DocumentBuilder()
     .setTitle("AwaData Commons API")
     .setDescription("Community-governed data access infrastructure")
@@ -62,6 +66,7 @@ async function createNestApp() {
     .build();
 
   const document = SwaggerModule.createDocument(app, swaggerConfig);
+
   SwaggerModule.setup("api/docs", app, document, {
     customCssUrl:
       "https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/5.17.14/swagger-ui.min.css",
@@ -71,28 +76,21 @@ async function createNestApp() {
     ],
   });
 
+  // Global response interceptor
   app.useGlobalInterceptors(new TransformInterceptor());
 
   return app;
 }
 
-// Local development server (ignored on Vercel)
-if (!process.env.VERCEL) {
-  (async () => {
-    const logger = new Logger("Bootstrap");
-    const app = await createNestApp();
-    const port = process.env.PORT ?? 2000;
-    await app.listen(port);
-    logger.log(`AwaData Commons API running on port ${port}`);
-  })();
+// Application bootstrap
+async function bootstrap() {
+  const app = await createNestApp();
+
+  const port = process.env.PORT ?? 3000;
+
+  await app.listen(port);
+
+  Logger.log(`AwaData Commons API running on port ${port}`, "Bootstrap");
 }
 
-// Vercel serverless handler
-export default async function handler(req: any, res: any) {
-  if (!cachedServer) {
-    const app = await createNestApp();
-    await app.init();
-    cachedServer = app.getHttpAdapter().getInstance();
-  }
-  return cachedServer(req, res);
-}
+bootstrap();
