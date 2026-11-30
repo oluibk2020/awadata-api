@@ -11,7 +11,7 @@ import {
 import { AuthService, AuthenticatedUserProfile } from './auth.service';
 import { AuthCredentialsDto } from './dto/auth-credentials.dto';
 import { JwtUser } from './dto/jwt-user.interface';
-import { ResponseMessage } from 'src/helpers/message.interface';
+import { ResponseMessage } from '../helpers/message.interface';
 import { AuthGuard } from '@nestjs/passport';
 import { Setup2faDto, Verify2faDto, Disable2faDto } from './dto/setup-2fa.dto';
 import { Cache, CACHE_MANAGER } from '@nestjs/cache-manager';

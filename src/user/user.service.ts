@@ -9,7 +9,7 @@ import {
 import { PrismaService } from "../prisma/prisma.service";
 
 import bcrypt from "bcrypt";
-import { RegisterCredentialsDto } from "src/user/dto/register-credentials.dto";
+import { RegisterCredentialsDto } from "./dto/register-credentials.dto";
 import { Message, ResponseMessage } from "../helpers/message.interface";
 import { CACHE_MANAGER } from "@nestjs/cache-manager";
 import { Cache } from "cache-manager";

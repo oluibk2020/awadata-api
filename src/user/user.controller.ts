@@ -9,7 +9,7 @@ import {
   UseGuards,
 } from '@nestjs/common';
 import { UserService } from './user.service';
-import {  RegisterCredentialsDto, UpdateCredentialsDto } from 'src/user/dto/register-credentials.dto';
+import {  RegisterCredentialsDto, UpdateCredentialsDto } from './dto/register-credentials.dto';
 import { Logger } from '@nestjs/common';
 import { Request } from 'express'; // <-- import Request type
 import { AdminOnly } from 'src/auth/guards/admin-decorator';
