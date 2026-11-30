@@ -11,7 +11,7 @@ import { AuthCredentialsDto } from "./dto/auth-credentials.dto";
 import { JwtPayload } from "./jwt-payload.interface";
 import { CACHE_MANAGER } from "@nestjs/cache-manager";
 import { Cache } from "cache-manager";
-import { Message, ResponseMessage } from "src/helpers/message.interface";
+import { Message, ResponseMessage } from "../helpers/message.interface";
 import { TwoFactorService } from "./services/two-factor.service";
 import type { UserModel } from "../../generated/prisma/models/User";
 import { getSessionCacheKey } from "./session-key";

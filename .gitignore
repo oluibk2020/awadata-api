@@ -6,3 +6,5 @@ node_modules
 /dist
 /extension/dist
 .codex-temp
+.vercel
+.env*

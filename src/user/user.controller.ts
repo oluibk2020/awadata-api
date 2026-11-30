@@ -12,10 +12,10 @@ import { UserService } from './user.service';
 import {  RegisterCredentialsDto, UpdateCredentialsDto } from './dto/register-credentials.dto';
 import { Logger } from '@nestjs/common';
 import { Request } from 'express'; // <-- import Request type
-import { AdminOnly } from 'src/auth/guards/admin-decorator';
-import { ResponseMessage } from 'src/helpers/message.interface';
+import { AdminOnly } from "../auth/guards/admin-decorator";
+import { ResponseMessage } from '../helpers/message.interface';
 import { AuthGuard } from '@nestjs/passport';
-import { JwtUser } from 'src/auth/dto/jwt-user.interface';
+import { JwtUser } from '../auth/dto/jwt-user.interface';
 
 @Controller("user")
 export class UserController {
